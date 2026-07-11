@@ -1,0 +1,27 @@
+import "./globals.css";
+import Navbar from "./ui/Header/Navbar";
+import { Nunito_Sans, Lato } from "next/font/google";
+
+const nunito_sans = Nunito_Sans({
+  subsets: ["latin"],
+  weight: ["400", "600", "700", "800"],
+  display: "swap",
+});
+const lato = Lato({
+  subsets: ["latin"],
+  weight: ["100", "300", "400", "700", "900"],
+  variable: "--font-lato",
+});
+
+export default function RootLayout({ children }) {
+  return (
+    <html lang="en">
+      <body className={`${nunito_sans.className} ${lato.variable}`}>
+        <header className="w-full bg-white">
+          <Navbar />
+        </header>
+        {children}
+      </body>
+    </html>
+  );
+}
