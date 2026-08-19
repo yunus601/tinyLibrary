@@ -1,10 +1,13 @@
+import { ReactNode } from "react";
 import { getCategories } from "../libs/categories";
 import Navbar from "./ui/Navbar";
 
-export default function BookLayout({ children }) {
-  const Categories = getCategories();
+interface BookLayoutProps {
+  children: ReactNode;
+}
 
-  //   console.log(Categories);
+export default function BookLayout({ children }: BookLayoutProps) {
+  const Categories = getCategories();
 
   return (
     <div className="relative flex flex-col min-h-screen md:flex-row">

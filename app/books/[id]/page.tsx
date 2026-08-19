@@ -2,27 +2,35 @@ import { getAllBooks } from "../../libs/books";
 import Image from "next/image";
 import { FaRegHeart } from "react-icons/fa";
 import Pill from "../ui/Pill";
+import { notFound } from "next/navigation";
 
-export default async function BookDetails({ params }) {
-  let { id } = await params;
-  id = id.slice(0, 1);
-  id = parseInt(id);
+interface BookDetailsProps {
+  params: Promise<{ id: string }>;
+}
+
+export default async function BookDetails({ params }: BookDetailsProps) {
+  const { id: rawId } = await params;
+  const id = parseInt(rawId, 10);
+
+  if (isNaN(id)) {
+    notFound();
+  }
 
   const books = await getAllBooks();
-  // console.log(books);
+  const book = books.find((book) => book.id === id);
 
-  const book = books?.find((book) => book.id === id);
-
-  console.log(book);
+  if (!book) {
+    notFound();
+  }
 
   return (
-    <div className="w-full overflow-none  flex flex-col items-start md:flex-row md:items-center md:gap-8 ">
+    <div className="w-full overflow-none flex flex-col items-start md:flex-row md:items-center md:gap-8">
       <Image
         width={360}
         height={360}
         src="/hero-image-square.png"
         alt="hero image"
-        className=" object-cover w-[360px] h-[360px] block md:hidden rounded-sm shadow-md"
+        className="object-cover w-[360px] h-[360px] block md:hidden rounded-sm shadow-md"
       />
 
       {/* desktop */}
@@ -31,13 +39,10 @@ export default async function BookDetails({ params }) {
         height={660}
         src="/hero-image-square.png"
         alt="hero image"
-        className=" object-cover w-[660px] h-[660px] rounded-md shadow-md hidden md:block"
+        className="object-cover w-[660px] h-[660px] rounded-md shadow-md hidden md:block"
       />
-      <div className="flex flex-col gap-4 md:flex-rol items-start justify-between ">
-        <div
-          className="flex items-center mt-2 text-gray-600"
-          // aria-label={`${model.likes} likes`}
-        >
+      <div className="flex flex-col gap-4 md:flex-row items-start justify-between">
+        <div className="flex items-center mt-2 text-gray-600">
           <FaRegHeart
             className="w-5 h-5 mr-1 text-gray-400"
             aria-hidden="true"
@@ -51,7 +56,7 @@ export default async function BookDetails({ params }) {
         <p className="text-gray-800 text-[20px] line-clamp-2 min-h-[2.5rem] leading-[1.25rem]">
           {book.author}
         </p>
-        <time className="italic font-extralight text-gray-600 ">
+        <time className="italic font-extralight text-gray-600">
           Added on {book.dateAdded.slice(0, 10).replaceAll("-", "/")}
         </time>
       </div>

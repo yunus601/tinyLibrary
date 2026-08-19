@@ -1,7 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
 import { CiFlag1 } from "react-icons/ci";
-import { GiCornerFlag, GiGolfFlag } from "react-icons/gi";
 import { GoGlobe, GoStack } from "react-icons/go";
 
 export default function AboutPage() {
@@ -15,17 +14,17 @@ export default function AboutPage() {
           alt="hero image"
           className="shadow-md object-cover mb-2"
         />
-        <div className="flex flex-col   items-start md:w-[1500px] border-b border-[#DDDDDD] pb-10 w-full md:border-0">
+        <div className="flex flex-col items-start md:w-[1500px] border-b border-[#DDDDDD] pb-10 w-full md:border-0">
           <p className="text-[14px] md:text-[16px] font-normal uppercase tracking-wider mt-0">
-            About Tiny Library
+            About&nbsp;Tiny Library
           </p>
           <h2 className="font-bold my-2 md:my-0 text-[40px] md:text-[56px] leading-12 md:leading-normal">
             Small shelf, big impact
           </h2>
           <p className="text-[20px] font-normal">
-            Tiny Library started as a simple idea: make it easier for curious
-            readers to actually find books they’ll love, not just scroll endless
-            lists. Every title here is chosen with care, not algorithms.
+            Tiny Library&nbsp;started&nbsp;as a simple idea: make&nbsp;it&nbsp;easier&nbsp;for curious
+            readers to&nbsp;actually&nbsp;find&nbsp;books&nbsp;they’ll&nbsp;love, not just scroll&nbsp;endless
+            lists. Every title here is chosen&nbsp;with&nbsp;care, not algorithms.
           </p>
           <Link
             href="/about/contact"
@@ -45,8 +44,8 @@ export default function AboutPage() {
             Curated, not crowded
           </h3>
           <p className="font-medium text-[20px]">
-            Tiny Library keeps the catalogue intentionally small so every book
-            feels like a recommendation.
+            Tiny Library keeps the catalogue intentionally&nbsp;small so every book
+            feels like a&nbsp;recommendation.
           </p>
         </div>
         <div className="flex flex-col gap-2 md:border-r md:border-[#666666] md:p-4 py-0 px-4">
@@ -58,7 +57,7 @@ export default function AboutPage() {
           </h3>
           <p className="font-medium text-[20px]">
             Clear categories and simple descriptions make it quick to choose
-            what you actually want to read next.
+            what you actually want to read&nbsp;next.
           </p>
         </div>
         <div className="flex flex-col gap-2 md:border-r md:border-[#666666] p-4">
@@ -69,8 +68,8 @@ export default function AboutPage() {
             Readers first
           </h3>
           <p className="font-medium text-[20px]">
-            Every part of Tiny Library is designed to help you spend less time
-            searching and more time reading.
+            Every&nbsp;part&nbsp;of Tiny Library is&nbsp;designed to&nbsp;help you&nbsp;spend&nbsp;less&nbsp;time
+            searching and more&nbsp;time&nbsp;reading.
           </p>
         </div>
       </div>
@@ -78,9 +77,9 @@ export default function AboutPage() {
         <h2 className="font-bold text-[40px] md:text[56px] md:mx-auto mb-0">
           Our ethos
         </h2>
-        <div className="relative pb-8  after:absolute after:bottom-0 after:left-1/8 md:after:left-1/4   after:h-[1px] after:w-[220px] after:bg-[#666666]">
+        <div className="relative pb-8 after:absolute after:bottom-0 after:left-1/8 md:after:left-1/4 after:h-[1px] after:w-[220px] after:bg-[#666666]">
           <p className="font-light text-[20px] md:text-[24px]">
-            At Tiny Library, we believe a good book shouldn't be hard to find.
+            At Tiny Library, we believe a good book shouldn&apos;t be hard to find.
             Our ethos is simple: create a small, carefully curated collection
             where every title earns its place on the shelf, and every reader can
             trust that whatever they pick up is worth their time.
@@ -90,7 +89,7 @@ export default function AboutPage() {
           <p className="font-normal text-[20px] md:text-[24px] mt-4 md:mt-0">
             Instead of overwhelming you with thousands of options, Tiny Library
             focuses on a modest collection that feels personal and approachable.
-            We want readers to feel like they've stepped into a cosy, well-loved
+            We want readers to feel like they&apos;ve stepped into a cosy, well-loved
             library where someone has already done the hard work of sorting
             through the noise.
           </p>

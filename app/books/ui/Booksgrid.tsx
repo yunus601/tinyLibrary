@@ -1,6 +1,12 @@
 import BooksCard from "./Bookscard";
+import { Book } from "@/app/types";
 
-export default function BooksGrid({ books, title }) {
+interface BooksGridProps {
+  books: Book[];
+  title: string;
+}
+
+export default function BooksGrid({ books, title }: BooksGridProps) {
   return (
     <div className="container px-4 py-8 mx-auto">
       <h1 className="mb-8 text-3xl font-bold">{title}</h1>

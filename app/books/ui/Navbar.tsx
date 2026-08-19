@@ -1,8 +1,13 @@
 "use client";
 import NavLink from "../categories/ui/NavLink";
 import { usePathname } from "next/navigation";
+import { Category } from "@/app/types";
 
-export default function Navbar({ Categories }) {
+interface NavbarProps {
+  Categories: Category[];
+}
+
+export default function Navbar({ Categories }: NavbarProps) {
   const pathname = usePathname();
   return (
     <aside className="sticky top-0 z-10 w-full bg-white border-b border-gray-200 md:fixed md:w-64 md:top-1/2 md:-translate-y-1/2 md:border-none">

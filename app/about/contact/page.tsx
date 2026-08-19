@@ -1,4 +1,4 @@
-export default function contactPage() {
+export default function ContactPage() {
   return (
     <section className="w-full mx-auto max-w-auto flex flex-col justify-center items-center gap-4 px-6 py-8 md:border-b border-[#DDDDDD] md:border-0 md:pb-8">
       <div className="space-y-2 w-1/2">
@@ -9,14 +9,14 @@ export default function contactPage() {
           <li>Corrections: Spotted an error? Let us know so we can fix it.</li>
           <li>
             Careers: Interested in joining Tiny Library? Send a short note and
-            we'll get back to you.
+            we&apos;ll get back to you.
           </li>
         </ul>
         <p className="font-normal text-[28px]">
           Email: hello@tinylibrary.example
         </p>
         <p className="font-normal text-[28px]">
-          We're a small team, so we don't list a phone number—email is best.
+          We&apos;re a small team, so we don&apos;t list a phone number—email is best.
         </p>
       </div>
     </section>

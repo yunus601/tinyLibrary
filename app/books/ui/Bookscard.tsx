@@ -2,12 +2,18 @@ import Image from "next/image";
 import Link from "next/link";
 import Pill from "./Pill";
 import { FaRegHeart } from "react-icons/fa";
+import { Book } from "@/app/types";
 
-export default function BooksCard({ book, title }) {
+interface BooksCardProps {
+  book: Book;
+  title?: string;
+}
+
+export default function BooksCard({ book }: BooksCardProps) {
   return (
     <Link
-      href={`/books/${book.id}}`}
-      className="block  group hover:shadow-[0_5px_12px_rgba(0,0,0,0.1)] hover:-translate-y-[3px] transition-all"
+      href={`/books/${book.id}`}
+      className="block group hover:shadow-[0_5px_12px_rgba(0,0,0,0.1)] hover:-translate-y-[3px] transition-all"
     >
       <div
         className="overflow-hidden transition-shadow bg-white rounded-lg shadow-md hover:shadow-lg"
@@ -34,10 +40,7 @@ export default function BooksCard({ book, title }) {
           <div className="mt-2">
             <Pill>{book.category}</Pill>
           </div>
-          <div
-            className="flex items-center mt-2 text-gray-600"
-            // aria-label={`${model.likes} likes`}
-          >
+          <div className="flex items-center mt-2 text-gray-600">
             <FaRegHeart
               className="w-5 h-5 mr-1 text-gray-400"
               aria-hidden="true"

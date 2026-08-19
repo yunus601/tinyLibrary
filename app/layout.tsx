@@ -1,3 +1,5 @@
+import type { Metadata } from "next";
+import { ReactNode } from "react";
 import "./globals.css";
 import Navbar from "./ui/Header/Navbar";
 import { Nunito_Sans, Lato } from "next/font/google";
@@ -13,7 +15,16 @@ const lato = Lato({
   variable: "--font-lato",
 });
 
-export default function RootLayout({ children }) {
+export const metadata: Metadata = {
+  title: "Tiny Library",
+  description: "Find your next favourite book",
+};
+
+interface RootLayoutProps {
+  children: ReactNode;
+}
+
+export default function RootLayout({ children }: RootLayoutProps) {
   return (
     <html lang="en">
       <body className={`${nunito_sans.className} ${lato.variable}`}>
