@@ -1,0 +1,10 @@
+{
+  "app": {
+    "name": "tiny-library",
+    "framework": "nextjs",
+    "httpPort": 3000,
+    "build": {
+      "command": "pnpm run build"
+    }
+  }
+}
