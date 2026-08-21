@@ -6,13 +6,13 @@ interface BookLayoutProps {
   children: ReactNode;
 }
 
-export default function BookLayout({ children }: BookLayoutProps) {
-  const Categories = getCategories();
+export default async function BookLayout({ children }: BookLayoutProps) {
+  const Categories = await getCategories();
 
   return (
-    <div className="relative flex flex-col min-h-screen md:flex-row">
+    <div className="relative flex min-h-screen flex-col lg:flex-row">
       <Navbar Categories={Categories} />
-      <main className="flex-1 p-4 md:ml-64">{children}</main>
+      <main className="min-w-0 flex-1 p-4 sm:p-6 lg:ml-64 lg:p-8">{children}</main>
     </div>
   );
 }

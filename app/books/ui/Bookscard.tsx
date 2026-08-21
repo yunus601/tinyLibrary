@@ -23,8 +23,8 @@ export default function BooksCard({ book }: BooksCardProps) {
           <Image
             width={360}
             height={360}
-            src="/hero-image-square.png"
-            alt="hero image square"
+            src={book.image || "/hero-image-square.png"}
+            alt={book.name}
             className="absolute inset-0 object-cover w-full h-full"
           />
         </div>

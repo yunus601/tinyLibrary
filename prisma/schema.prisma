@@ -1,0 +1,30 @@
+generator client {
+  provider = "prisma-client-js"
+  output   = "../node_modules/.prisma/client"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Category {
+  id    Int    @id @default(autoincrement())
+  slug  String @unique
+  label String
+  books Book[]
+
+  @@map("categories")
+}
+
+model Book {
+  id          Int       @id @default(autoincrement())
+  name        String
+  author      String
+  likes       Int       @default(0)
+  image       String
+  category    String
+  categoryRel Category? @relation(fields: [category], references: [slug], onDelete: Cascade)
+  dateAdded   DateTime  @default(now())
+
+  @@map("books")
+}

@@ -1,4 +1,4 @@
-import { getAllBooks } from "../../libs/books";
+import { getBookById } from "../../libs/books";
 import Image from "next/image";
 import { FaRegHeart } from "react-icons/fa";
 import Pill from "../ui/Pill";
@@ -16,32 +16,22 @@ export default async function BookDetails({ params }: BookDetailsProps) {
     notFound();
   }
 
-  const books = await getAllBooks();
-  const book = books.find((book) => book.id === id);
+  const book = await getBookById(id);
 
   if (!book) {
     notFound();
   }
 
   return (
-    <div className="w-full overflow-none flex flex-col items-start md:flex-row md:items-center md:gap-8">
+    <div className="mx-auto flex w-full max-w-6xl flex-col items-start gap-6 lg:flex-row lg:items-center lg:gap-8">
       <Image
-        width={360}
-        height={360}
-        src="/hero-image-square.png"
-        alt="hero image"
-        className="object-cover w-[360px] h-[360px] block md:hidden rounded-sm shadow-md"
+        width={600}
+        height={600}
+        src={book.image || "/hero-image-square.png"}
+        alt={book.name}
+        className="aspect-square h-auto w-full max-w-[600px] rounded-md object-cover shadow-md lg:w-3/5"
       />
-
-      {/* desktop */}
-      <Image
-        width={660}
-        height={660}
-        src="/hero-image-square.png"
-        alt="hero image"
-        className="object-cover w-[660px] h-[660px] rounded-md shadow-md hidden md:block"
-      />
-      <div className="flex flex-col gap-4 md:flex-row items-start justify-between">
+      <div className="flex w-full flex-col items-start justify-between gap-4 lg:w-2/5">
         <div className="flex items-center mt-2 text-gray-600">
           <FaRegHeart
             className="w-5 h-5 mr-1 text-gray-400"
@@ -49,11 +39,11 @@ export default async function BookDetails({ params }: BookDetailsProps) {
           />
           <span>{book.likes}</span>
         </div>
-        <h2 className="text-[24px] font-semibold text-gray-800 line-clamp-2">
+        <h1 className="text-2xl font-semibold text-gray-800 sm:text-3xl">
           {book.name}
-        </h2>
+        </h1>
         <Pill>{book.category}</Pill>
-        <p className="text-gray-800 text-[20px] line-clamp-2 min-h-[2.5rem] leading-[1.25rem]">
+        <p className="text-lg leading-7 text-gray-800 sm:text-[20px]">
           {book.author}
         </p>
         <time className="italic font-extralight text-gray-600">

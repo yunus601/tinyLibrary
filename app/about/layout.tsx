@@ -8,7 +8,7 @@ interface AboutLayoutProps {
 export default function AboutLayout({ children }: AboutLayoutProps) {
   return (
     <main>
-      <section className="md:px-36 px-6 py-4 items-center space-y-16">
+      <section className="space-y-12 px-5 py-6 sm:px-6 md:space-y-16 lg:px-36">
         {children}
       </section>
       <div className="flex justify-center mt-12 pb-8">

@@ -4,12 +4,12 @@ import Link from "next/link";
 export default function Homepage() {
   return (
     <main>
-      <section className="flex flex-col items-center justify-between gap-12 px-6 py-8 mx-auto md:flex-row max-w-7xl">
-        <div className="flex-1 space-y-6">
-          <h1 className="text-4xl font-bold md:text-[56px]">
+      <section className="flex flex-col items-center justify-between gap-8 px-5 py-8 mx-auto sm:px-6 md:py-12 lg:flex-row lg:gap-12 max-w-7xl">
+        <div className="w-full flex-1 space-y-6 lg:max-w-xl">
+          <h1 className="text-4xl font-bold sm:text-5xl md:text-[56px]">
             Find&nbsp;your next favourite book
           </h1>
-          <p className="text-lg text-gray-600 md:text-[28px]">
+          <p className="text-lg leading-8 text-gray-600 md:text-[24px] lg:text-[28px]">
             A cosy corner of the web where readers&nbsp;discover hand‑picked titles
             across every genre, from timeless classics to hidden indie gems.
           </p>
@@ -25,7 +25,7 @@ export default function Homepage() {
         </div>
         <Image
           src="/hero-image.png"
-          className="w-[500px] h-auto rounded-lg "
+          className="h-auto w-full max-w-[500px] rounded-lg"
           alt="Hero Image"
           width={729}
           height={729}
