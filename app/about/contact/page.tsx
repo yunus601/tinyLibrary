@@ -12,6 +12,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { BookOpen, Bug, Sprout } from "lucide-react";
 import Form from "@/app/books/ui/Form";
+import { motion, Variants } from "motion/react";
 
 const contactReasons = [
   {
@@ -37,6 +38,27 @@ const contactReasons = [
   },
 ];
 
+const containerVariants: Variants = {
+  hidden: {},
+  show: {
+    transition: {
+      staggerChildren: 0.1,
+    },
+  },
+};
+
+const cardVariants: Variants = {
+  hidden: { opacity: 0, y: 40 },
+  show: {
+    opacity: 1,
+    y: 0,
+    transition: {
+      duration: 0.5,
+      ease: "easeOut",
+    },
+  },
+};
+
 export default function ContactPage() {
   return (
     <section className="mx-auto max-w-6xl space-y-14 px-6 py-12 md:px-10 md:py-16">
@@ -53,9 +75,16 @@ export default function ContactPage() {
         </p>
       </div>
 
-      <div className="grid grid-cols-1 gap-5 lg:grid-cols-3">
+      <motion.div
+        className="grid grid-cols-1 gap-5 lg:grid-cols-3"
+        variants={containerVariants}
+        initial="hidden"
+        whileInView="show"
+        viewport={{ once: true }}
+      >
         {contactReasons.map(({ icon: Icon, eyebrow, title, description }) => (
-          <Card
+          <motion.div
+            variants={cardVariants}
             key={title}
             className="min-h-64 bg-white shadow-md transition-shadow duration-300 hover:shadow-lg"
           >
@@ -73,9 +102,9 @@ export default function ContactPage() {
                 {description}
               </CardDescription>
             </CardContent>
-          </Card>
+          </motion.div>
         ))}
-      </div>
+      </motion.div>
 
       <div className="grid gap-10 border-t border-[#ded7ca] pt-12 lg:grid-cols-2 lg:gap-16">
         <div className="space-y-5">
