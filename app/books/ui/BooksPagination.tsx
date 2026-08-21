@@ -22,33 +22,35 @@ export default function BooksPagination({
     <div className="w-full overflow-x-auto pb-1">
       <Pagination className="min-w-max">
         <PaginationContent>
-        <PaginationItem>
-          <PaginationPrevious
-            href={currentPage > 1 ? `/books?page=${currentPage - 1}` : ":"}
-          />
-        </PaginationItem>
+          <PaginationItem>
+            <PaginationPrevious
+              href={currentPage > 1 ? `/books?page=${currentPage - 1}` : "#"}
+            />
+          </PaginationItem>
 
-        {Array.from({ length: totalPages }, (_, index) => {
-          const page = index + 1;
-          return (
-            <PaginationItem key={page}>
-              <PaginationLink
-                href={`/books?page=${page}`}
-                isActive={page === currentPage}
-              >
-                {page}
-              </PaginationLink>
-            </PaginationItem>
-          );
-        })}
+          {Array.from({ length: totalPages }, (_, index) => {
+            const page = index + 1;
+            return (
+              <PaginationItem key={page}>
+                <PaginationLink
+                  href={`/books?page=${page}`}
+                  isActive={page === currentPage}
+                >
+                  {page}
+                </PaginationLink>
+              </PaginationItem>
+            );
+          })}
 
-        <PaginationItem>
-          <PaginationNext
-            href={
-              currentPage < totalPages ? `/books?page=${currentPage + 1}` : "#"
-            }
-          />
-        </PaginationItem>
+          <PaginationItem>
+            <PaginationNext
+              href={
+                currentPage < totalPages
+                  ? `/books?page=${currentPage + 1}`
+                  : "#"
+              }
+            />
+          </PaginationItem>
         </PaginationContent>
       </Pagination>
     </div>

@@ -28,7 +28,7 @@ export default async function CategoryPage({
       category: categorySlug,
     })) || {};
 
-  const currentPage = Math.max(1, Math.ceil(Number(page) || 1));
+  const currentPage = Math.max(1, Number(pageNumber) || 1);
 
   if (!category) {
     notFound();

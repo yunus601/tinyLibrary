@@ -82,7 +82,17 @@ export async function getAllBooks({
       error,
     );
   }
-  const fallbackBooks = booksData as Book[];
+  const fallbackBooks = (booksData as Book[]).filter((book) => {
+    const matchesCategory = category ? book.category === category : true;
+    const search = query?.trim().toLowerCase();
+    const matchesQuery = search
+      ? book.name.toLowerCase().includes(search) ||
+        book.author.toLowerCase().includes(search)
+      : true;
+
+    return matchesCategory && matchesQuery;
+  });
+
   const skip = (page - 1) * pageSize;
   return {
     books: fallbackBooks.slice(skip, skip + pageSize),
